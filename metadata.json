@@ -1,0 +1,7 @@
+{
+  "name": "Celestial Vision & Motion",
+  "description": "A high-end creative suite for generating hyper-realistic cosmic imagery and animating personal photos using the state-of-the-art Veo video generation model.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
