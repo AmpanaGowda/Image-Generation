@@ -1,20 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Celestial Vision & Motion
 
-# Run and deploy your AI Studio app
+**Generate hyper-realistic cosmic images from a prompt, then turn any photo into a short cinematic video.** A small creative studio built on Google's Gemini 2.5 Flash Image model and the Veo 3.1 video model.
 
-This contains everything you need to run your app locally.
+<!-- Add a screenshot of the image creator and a short GIF of an animated photo here -->
+<!-- Live demo: add the AI Studio share link or a deployed URL here -->
 
-View your app in AI Studio: https://ai.studio/apps/drive/1vf98P0IWodWOYukYiUiqgUMWToARnhas
+## Features
 
-## Run Locally
+- **Celestial Image Creator:** describe a scene and get a high-detail space image.
+- **Veo Animator:** upload a photo, add a camera-motion prompt, choose 16:9 or 9:16, and get an animated video back.
+- **Key check before video:** Veo needs a paid Google Cloud key, so the app asks you to pick one in AI Studio before you start, instead of failing mid-generation.
 
-**Prerequisites:**  Node.js
+## Tech stack
 
+React 19 · TypeScript · Vite · Google Gen AI SDK (`@google/genai`)
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Run it locally
+
+Requires Node.js 20+ and a Gemini API key.
+
+```bash
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local
+npm run dev
+```
+
+## How it works
+
+- `services/geminiService.ts` wraps the image and video calls, and polls the long-running Veo job every 8 seconds until the video is ready.
+- `components/CelestialImageCreator.tsx` and `components/VeoAnimator.tsx` hold the two tools; `types.ts` keeps the shared generation state.
+
+## What I learned
+
+<!-- 2–3 lines in your own words: e.g. handling long-running video jobs, prompt design for camera motion -->
